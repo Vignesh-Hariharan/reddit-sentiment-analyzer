@@ -1,30 +1,17 @@
-import streamlit as st
-import pandas as pd
+import os
+
 import matplotlib.pyplot as plt
+import pandas as pd
 import plotly.express as px
 import praw
+import streamlit as st
 from dotenv import load_dotenv
-import os
+
+from data_processing import process_posts_to_dataframe
 from reddit_api import create_reddit_instance, fetch_subreddit_posts
 from sentiment_analysis import analyze_sentiment_textblob, analyze_sentiment_vader, classify_sentiment
-from data_processing import process_posts_to_dataframe
 
-import os
-from dotenv import load_dotenv
-
-# Load environment variables
-import os
-from dotenv import load_dotenv
-
-# Load environment variables from .env file
 load_dotenv()
-
-# Debug: Print to check if the variables are loaded
-print("REDDIT_CLIENT_ID:", os.getenv("REDDIT_CLIENT_ID"))
-print("REDDIT_SECRET:", os.getenv("REDDIT_SECRET"))
-print("REDDIT_USER_AGENT:", os.getenv("REDDIT_USER_AGENT"))
-print("REDDIT_USERNAME:", os.getenv("REDDIT_USERNAME"))
-print("REDDIT_PASSWORD:", os.getenv("REDDIT_PASSWORD"))
 
 
 
@@ -67,7 +54,7 @@ def plot_sentiment_distribution(df: pd.DataFrame, chart_types: list):
         st.plotly_chart(fig)
 
 def main():
-    st.title("Reddit Real-Time Sentiment Analysis")
+    st.title("Reddit Sentiment Analyzer")
     st.sidebar.header("Configuration")
 
     # Input fields for subreddit and number of posts
