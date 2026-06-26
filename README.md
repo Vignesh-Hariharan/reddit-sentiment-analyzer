@@ -1,84 +1,74 @@
+# Reddit Sentiment Analyzer
 
-# 🎭 Reddit Sentiment Analyzer
+A Streamlit app that fetches posts from any subreddit via the Reddit API and runs dual sentiment analysis (TextBlob + VADER) to surface mood patterns across a community.
 
-<div align="center">
+## What It Does
 
-![Reddit Logo](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)
+1. Fetches the latest posts from a chosen subreddit using PRAW
+2. Runs TextBlob and VADER sentiment scoring on each post title
+3. Classifies each post as Positive, Negative, or Neutral
+4. Displays an interactive pie chart and bar chart of sentiment distribution
+5. Exports the full scored dataset as a CSV
 
-</div>
+## Tech Stack
 
-Hey there! 👋 Welcome to my Reddit Sentiment Analyzer project. Ever wondered what the overall mood is like in your favorite subreddit?
+- **PRAW** — Reddit API wrapper for post retrieval
+- **TextBlob + VADER** — dual sentiment scoring (rule-based NLP)
+- **Streamlit** — web app framework
+- **Pandas** — data processing
+- **Plotly** — interactive charts
 
-### Cool Features I've Packed In
+## Setup
 
-- **Live Reddit Data**: The tool grabs the latest posts from any subreddit you're curious about. Want to know what's hot in r/technology or r/aww? Just type it in!
-  
-- **Sentiment Magic**: I've used both TextBlob and VADER for sentiment analysis. Why both? Well, sometimes one catches things the other misses. It's like having two experts instead of one!
+```bash
+git clone https://github.com/Vignesh-Hariharan/Real-Time-Sentiment-Analysis.git
+cd Real-Time-Sentiment-Analysis
 
-- **Pretty Visuals**: Because who doesn't love a good chart? I've added interactive pie charts and bar graphs. They make it super easy to see sentiment trends at a glance.
-
-- **Data to Go**: All the analysis can be downloaded as a CSV. Perfect if you want to dive deeper or create your own visualizations.
-
-## The Tech Behind the Scenes
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![PRAW](https://img.shields.io/badge/PRAW-FF4500?style=for-the-badge&logo=reddit&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white)
-
-</div>
-
-- **Python**: The backbone of the project. I love how versatile it is!
-- **PRAW**: For talking to Reddit. It's like having a direct line to Reddit's brain.
-- **Streamlit**: Made the web app a breeze to build. Seriously, it's amazing for data projects.
-- **TextBlob & VADER**: The dynamic duo for sentiment analysis. They're like the Watson and Crick of NLP!
-- **Pandas**: For wrangling all that data. It's a data scientist's best friend.
-- **Plotly**: Because static charts are so last year. Interactive visuals for the win!
-
-## See It in Action
-
-<div align="center">
-<img src="path_to_sample_pie_chart.png" alt="Sample Pie Chart" width="45%">
-<img src="path_to_sample_bar_chart.png" alt="Sample Bar Chart" width="45%">
-</div>
-
-
-## How It's All Organized
-
-Here's a quick look at how I've structured the project:
-
-```
-reddit-sentiment-analysis/
-│
-├── app.py                 # Where the Streamlit magic happens
-├── reddit_api.py          # Handles all the Reddit communication
-├── sentiment_analysis.py  # The brains of the sentiment operation
-├── data_processing.py     # Data cleanup and preparation
-├── requirements.txt       # All the Python goodies you need
-├── .env                   # Shhh... secret stuff goes here
-└── README.md              # You are here!
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-## What's Next?
+Copy `.env.example` to `.env` and fill in your Reddit API credentials:
 
-Got tons of ideas to move forward from here:
+```bash
+cp .env.example .env
+```
 
-- Real-time updates (because who doesn't love live data?)
-- Diving into the comments for even more sentiment insights
-- Maybe throw in some machine learning for extra accuracy
-- A fancy dashboard for tracking long-term trends
-- Exploring more advanced NLP techniques (I'm looking at you, topic modeling!)
+```
+REDDIT_CLIENT_ID=your_client_id
+REDDIT_SECRET=your_client_secret
+REDDIT_USER_AGENT=your_app_name/1.0
+```
 
+Get credentials at [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) → create app → script type.
 
-[LinkedIn](https://www.linkedin.com/in/h-vignesh) 
+## Run
 
-<div align="center">
-Built by Vignesh
-</div>
+```bash
+streamlit run app.py
+```
 
-Thanks for checking out my project!
+## Project Structure
+
+```
+Real-Time-Sentiment-Analysis/
+├── app.py                 # Streamlit UI and main entry point
+├── reddit_api.py          # PRAW wrapper for post retrieval
+├── sentiment_analysis.py  # TextBlob + VADER scoring
+├── data_processing.py     # DataFrame building and classification
+├── requirements.txt
+└── .env.example
+```
+
+## Limitations
+
+- Fetches posts on-demand (not a live stream) — real-time streaming is a planned enhancement
+- TextBlob and VADER are rule-based; accuracy on informal Reddit language is limited
+- No comment-level analysis (title only)
+
+## Future
+
+- Subreddit trend tracking over time
+- Comment-level sentiment
+- Advanced NLP models for better accuracy on informal text
