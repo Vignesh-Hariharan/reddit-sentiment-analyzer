@@ -9,7 +9,7 @@ pandas==1.5.3
 
 # Natural Language Processing
 textblob==0.17.1
-nltk==3.8.1
+nltk==3.10.3
 
 # Data visualization
 matplotlib==3.7.1
