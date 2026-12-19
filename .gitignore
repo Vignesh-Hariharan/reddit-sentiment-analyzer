@@ -12,6 +12,7 @@ env/
 ENV/
 .venv/
 .ENV/
+new_env/
 
 # Ignore environment variables file containing API keys and secrets
 .env

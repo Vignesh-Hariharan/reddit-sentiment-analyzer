@@ -6,6 +6,9 @@ streamlit==1.22.0
 
 # Data manipulation and analysis
 pandas==1.5.3
+# pandas 1.5 and streamlit 1.22 need numpy 1.x
+numpy==1.26.4
+pyarrow==14.0.2
 
 # Natural Language Processing
 textblob==0.17.1
