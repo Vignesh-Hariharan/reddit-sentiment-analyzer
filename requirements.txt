@@ -2,7 +2,7 @@
 praw==7.7.0
 
 # Web application framework
-streamlit==1.22.0
+streamlit==1.54.0
 
 # Data manipulation and analysis
 pandas==1.5.3
