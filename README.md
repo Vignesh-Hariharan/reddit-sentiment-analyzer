@@ -20,6 +20,8 @@ A Streamlit app that fetches posts from any subreddit via the Reddit API and run
 
 ## Setup
 
+Requires Python 3.10 or newer.
+
 ```bash
 git clone https://github.com/Vignesh-Hariharan/Real-Time-Sentiment-Analysis.git
 cd Real-Time-Sentiment-Analysis

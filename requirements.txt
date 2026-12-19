@@ -9,13 +9,13 @@ pandas==1.5.3
 
 # Natural Language Processing
 textblob==0.17.1
-nltk==3.8.1
+nltk==3.10.3
 
 # Data visualization
 matplotlib==3.7.1
 plotly==5.14.1
 
 # Environment variable management
-python-dotenv==1.0.0
+python-dotenv==1.2.2
 
 
