@@ -12,7 +12,7 @@ pyarrow==14.0.2
 
 # Natural Language Processing
 textblob==0.17.1
-nltk==3.10.3
+nltk==3.10.4
 
 # Data visualization
 matplotlib==3.7.1
