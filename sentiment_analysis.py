@@ -74,6 +74,19 @@ def classify_sentiment(vader_score: float) -> str:
         logger.error(f"Error in sentiment classification: {str(e)}")
         return "Neutral"  # Default to neutral sentiment on error
 
+
+def agreement_rate(textblob_scores, vader_scores) -> float:
+    """
+    Share of posts where TextBlob, bucketed with the same thresholds, gives the
+    same label as VADER. VADER drives the label; this shows how often a second,
+    independent lexicon agrees with it.
+    """
+    pairs = list(zip(textblob_scores, vader_scores))
+    if not pairs:
+        return 0.0
+    same = sum(classify_sentiment(t) == classify_sentiment(v) for t, v in pairs)
+    return same / len(pairs)
+
 if __name__ == "__main__":
     # Example usage for testing
     test_text = "I love programming, but sometimes it can be frustrating."

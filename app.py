@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 from data_processing import process_posts_to_dataframe
 from reddit_api import create_reddit_instance, fetch_subreddit_posts
-from sentiment_analysis import analyze_sentiment_textblob, analyze_sentiment_vader, classify_sentiment
+from sentiment_analysis import analyze_sentiment_textblob, analyze_sentiment_vader, classify_sentiment, agreement_rate
 
 load_dotenv()
 
@@ -90,8 +90,9 @@ def main():
 
             # Display raw sentiment scores
             st.subheader("Raw Sentiment Scores")
-            st.write("TextBlob scores range from -1 (very negative) to 1 (very positive)")
-            st.write("VADER scores range from -1 (very negative) to 1 (very positive)")
+            st.write("The label comes from VADER. TextBlob is a second lexicon, shown for comparison. Both score from -1 (very negative) to 1 (very positive).")
+            rate = agreement_rate(df['TextBlob_Sentiment'], df['Vader_Sentiment'])
+            st.metric("TextBlob agrees with the VADER label", f"{rate:.0%} of posts")
             st.dataframe(df[['Title', 'TextBlob_Sentiment', 'Vader_Sentiment']])
 
             # Option to download the data as CSV for Tableau visualization

@@ -1,12 +1,14 @@
 # Reddit Sentiment Analyzer
 
-A Streamlit app that fetches posts from any subreddit via the Reddit API and runs dual sentiment analysis (TextBlob + VADER) to surface mood patterns across a community.
+Started in October 2024 to practice Reddit API ingestion and rule-based NLP in Streamlit; dependencies are kept current.
+
+A Streamlit app that fetches recent posts from any subreddit on demand and scores each title with VADER and TextBlob.
 
 ## What It Does
 
 1. Fetches the latest posts from a chosen subreddit using PRAW
 2. Runs TextBlob and VADER sentiment scoring on each post title
-3. Classifies each post as Positive, Negative, or Neutral
+3. Labels each post Positive, Negative, or Neutral from the VADER score, and reports how often TextBlob agrees
 4. Displays an interactive pie chart and bar chart of sentiment distribution
 5. Exports the full scored dataset as a CSV
 
@@ -23,8 +25,8 @@ A Streamlit app that fetches posts from any subreddit via the Reddit API and run
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/Vignesh-Hariharan/Real-Time-Sentiment-Analysis.git
-cd Real-Time-Sentiment-Analysis
+git clone https://github.com/Vignesh-Hariharan/reddit-sentiment-analyzer.git
+cd reddit-sentiment-analyzer
 
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
@@ -54,7 +56,7 @@ streamlit run app.py
 ## Project Structure
 
 ```
-Real-Time-Sentiment-Analysis/
+reddit-sentiment-analyzer/
 ├── app.py                 # Streamlit UI and main entry point
 ├── reddit_api.py          # PRAW wrapper for post retrieval
 ├── sentiment_analysis.py  # TextBlob + VADER scoring
@@ -65,7 +67,7 @@ Real-Time-Sentiment-Analysis/
 
 ## Limitations
 
-- Fetches posts on-demand (not a live stream) — real-time streaming is a planned enhancement
+- Fetches posts on demand; it does not stream
 - TextBlob and VADER are rule-based; accuracy on informal Reddit language is limited
 - No comment-level analysis (title only)
 
