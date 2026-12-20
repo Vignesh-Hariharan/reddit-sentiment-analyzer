@@ -1,6 +1,6 @@
 # Reddit Sentiment Analyzer
 
-Started in October 2024 to practice Reddit API ingestion and rule-based NLP in Streamlit; dependencies are kept current.
+Started in October 2024 to explore Reddit API ingestion and rule-based NLP in Streamlit; dependencies are kept current.
 
 A Streamlit app that fetches recent posts from any subreddit on demand and scores each title with VADER and TextBlob.
 
