@@ -5,17 +5,17 @@ praw==7.7.0
 streamlit==1.54.0
 
 # Data manipulation and analysis
-pandas==1.5.3
-# pandas 1.5 needs numpy 1.x
-numpy==1.26.4
-pyarrow==14.0.2
+pandas==2.3.3
+# pyarrow 26 needs numpy 2
+numpy==2.2.6
+pyarrow==26.0.1
 
 # Natural Language Processing
 textblob==0.17.1
 nltk==3.10.4
 
 # Data visualization
-matplotlib==3.7.1
+matplotlib==3.10.8
 plotly==5.14.1
 
 # Environment variable management

@@ -22,7 +22,7 @@ A Streamlit app that fetches recent posts from any subreddit on demand and score
 
 ## Setup
 
-Requires Python 3.10 or newer.
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/Vignesh-Hariharan/reddit-sentiment-analyzer.git
@@ -76,3 +76,11 @@ reddit-sentiment-analyzer/
 - Subreddit trend tracking over time
 - Comment-level sentiment
 - Advanced NLP models for better accuracy on informal text
+
+## Data and license
+
+Posts are fetched on demand with your own Reddit API credentials and are subject to
+[Reddit's Data API Terms](https://www.redditinc.com/policies/data-api-terms). None are stored
+in this repository. This project is not affiliated with Reddit.
+
+Code is MIT (see [LICENSE](LICENSE)).
